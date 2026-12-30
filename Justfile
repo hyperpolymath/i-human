@@ -240,24 +240,11 @@ init:
 
 # Build the project (debug mode)
 build *args:
-    @echo "Building i_human (debug)..."
-    # TODO: Replace with your build command
-    # Examples:
-    #   cargo build {{args}}                    # Rust
-    #   mix compile {{args}}                    # Elixir
-    #   zig build {{args}}                      # Zig
-    #   deno task build {{args}}                # Deno/ReScript
-    @echo "Build complete"
+    cd ffi/zig && zig build {{args}}
 
 # Build in release mode with optimizations
 build-release *args:
-    @echo "Building i_human (release)..."
-    # TODO: Replace with your release build command
-    # Examples:
-    #   cargo build --release {{args}}
-    #   MIX_ENV=prod mix compile {{args}}
-    #   zig build -Doptimize=ReleaseFast {{args}}
-    @echo "Release build complete"
+    cd ffi/zig && zig build -Doptimize=ReleaseFast {{args}}
 
 # Build and watch for changes (requires entr or similar)
 build-watch:
@@ -284,14 +271,7 @@ clean-all: clean
 
 # Run all tests
 test *args:
-    @echo "Running tests..."
-    # TODO: Replace with your test command
-    # Examples:
-    #   cargo test {{args}}
-    #   mix test {{args}}
-    #   zig build test {{args}}
-    #   deno test {{args}}
-    @echo "Tests passed!"
+    cd ffi/zig && zig build test {{args}}
 
 # Run tests with verbose output
 test-verbose:
@@ -348,14 +328,12 @@ lint:
 # ═══════════════════════════════════════════════════════════════════════════════
 
 # Run the application
-run *args: build
-    # TODO: Replace with your run command
-    echo "Run not configured yet"
+run *args:
+    @echo "No application to run yet: this repo is an Idris2 ABI + Zig FFI scaffold (see README.adoc)."
+    @exit 1
 
 # Run with verbose output
-run-verbose *args: build
-    # TODO: Replace with verbose run command
-    echo "Run not configured yet"
+run-verbose *args: run
 
 # Install to user path
 install: build-release
@@ -368,13 +346,8 @@ install: build-release
 
 # Install/check all dependencies
 deps:
-    @echo "Checking dependencies..."
-    # TODO: Replace with your dependency check
-    # Examples:
-    #   cargo check
-    #   mix deps.get
-    #   gleam deps download
-    @echo "All dependencies satisfied"
+    @command -v zig >/dev/null 2>&1 && echo "[OK] zig" || { echo "[FAIL] zig not found"; exit 1; }
+    @command -v idris2 >/dev/null 2>&1 && echo "[OK] idris2" || echo "[WARN] idris2 not found (needed for the ABI check)"
 
 # Audit dependencies for vulnerabilities
 deps-audit:
